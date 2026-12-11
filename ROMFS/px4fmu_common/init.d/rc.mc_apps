@@ -13,7 +13,17 @@ control_allocator start
 #
 # Start Multicopter Rate Controller.
 #
-mc_rate_control start
+# Clanker: CLK_RATE_CTRL = 1 starts indi_rate_control instead of mc_rate_control.
+# The parameter only exists when the firmware is built with the external modules
+# from Clanker-Company/drone (px4/). Without them the compare fails and
+# mc_rate_control starts as upstream.
+#
+if param compare -s CLK_RATE_CTRL 1
+then
+	indi_rate_control start
+else
+	mc_rate_control start
+fi
 
 #
 # Start Multicopter Attitude Controller.
