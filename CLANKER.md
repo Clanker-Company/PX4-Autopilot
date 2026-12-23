@@ -24,6 +24,12 @@ a quick rebase.
    `indi_rate_control` instead of `mc_rate_control`. Without the external
    modules the parameter does not exist and upstream behaviour is kept.
 
+2. `FlightTaskAuto::activate` starts each unknown acceleration setpoint
+   component at zero. Offboard has no active flight task to supply a previous
+   setpoint. Using a single noisy measurement at the switch to Land can
+   command lateral motion while the jerk limiter unwinds it. Finite components,
+   position, velocity and `MPC_JERK_AUTO` keep their upstream behavior.
+
 ## Rules
 
 - Only changes that cannot be done as an external module, an airframe file on
