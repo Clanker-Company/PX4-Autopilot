@@ -30,6 +30,10 @@ a quick rebase.
    command lateral motion while the jerk limiter unwinds it. Finite components,
    position, velocity and `MPC_JERK_AUTO` keep their upstream behavior.
 
+3. The uXRCE-DDS client publishes EscStatus at up to 2 Hz so the Field
+   gateway can display per-motor DC current when the ESCs report it.
+   This does not enable ESC telemetry on its own.
+
 ## Rules
 
 - Only changes that cannot be done as an external module, an airframe file on

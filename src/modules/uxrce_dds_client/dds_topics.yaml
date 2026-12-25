@@ -4,6 +4,10 @@
 #
 #####
 publications:
+  - topic: /fmu/out/esc_status
+    type: px4_msgs::msg::EscStatus
+    rate_limit: 2.
+
 
   - topic: /fmu/out/register_ext_component_reply
     type: px4_msgs::msg::RegisterExtComponentReply
